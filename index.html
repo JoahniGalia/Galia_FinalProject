@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Developer Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Joahni.dev</div> 
+        <nav id="main-nav">
+            <ul>
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="about" class="hero-section">
+            <div class="page-section hero-content">
+                <div class="profile-image">
+                    <img src="MEHEHEHE.jpg" alt="Your Profile Picture Placeholder">
+                </div>
+                <article class="hero-text">
+                    <h1>👋 Hello, I'm Joahni Michelle Galia!</h1>
+                    <p class="tagline">Student Developer | Future-Ready Code | Problem Solver</p>
+                    <p class="summary-bio">I am a driven 3rd-year IT student with a passion for transforming ideas into functional code. My academic foundation is strengthened by hands-on experience in object-oriented programming and database management. I am actively building proficiency in full-stack development, with a strong focus on JavaScript, and cloud technologies. My goal is to leverage scalable, high-performance architectures to deliver exceptional user experiences, and I thrive on learning new frameworks and tackling complex software challenges.</p>
+                    <a href="#contact" class="btn-primary-hero">Contact Me <i class="fas fa-arrow-right"></i></a>
+                </article>
+            </div>
+        </section>
+        
+        <section id="skills" class="page-section skills-section">
+            <h2>Key Skills</h2>
+            <div class="skills-list">
+                <div class="skill-tag"><i class="fab fa-js-square"></i> JavaScript</div>
+                <div class="skill-tag"><i class="fas fa-database"></i> SQL</div>
+                <div class="skill-tag"><i class="fas fa-laptop-code"></i> HTML & CSS</div>
+                <div class="skill-tag"><i class="fab fa-react"></i> React Framework Basics</div>
+                <div class="skill-tag"><i class="fas fa-cloud"></i> Cloud Concepts (AWS)</div>
+                <div class="skill-tag"><i class="fab fa-git-alt"></i> Git & GitHub</div>
+                <div class="skill-tag"><i class="fas fa-project-diagram"></i> Data Structures & Algo</div>
+            </div>
+        </section>
+
+        <section id="projects" class="page-section">
+            <h2>🛠️ Featured Projects</h2>
+            <div class="project-gallery">
+                <article class="project-item">
+                    <img src="Ecommerse.jpg" alt="Project 1 Thumbnail">
+                    <h3>E-Commerce Platform</h3>
+                    <p>A full-stack application built with Node.js and MongoDB, featuring user authentication and a shopping cart.</p>
+                    <a href="#" target="_blank" class="btn-link">View Demo <i class="fas fa-external-link-alt"></i></a>
+                </article>
+
+                <article class="project-item">
+                    <img src="DataVisualizationDashboard.jpg" alt="Project 2 Thumbnail">
+                    <h3>Data Visualization Dashboard</h3>
+                    <p>Developed a responsive dashboard using React and D3.js to display real-time sensor data.</p>
+                    <a href="#" target="_blank" class="btn-link">View Demo <i class="fas fa-external-link-alt"></i></a>
+                </article>
+
+                <article class="project-item">
+                    <img src="MobileRecipeAppAPI.jpg" alt="Project 3 Thumbnail">
+                    <h3>Mobile Recipe App API</h3>
+                    <p>Designed and documented a RESTful API using Python/Flask to manage culinary recipes and user submissions.</p>
+                    <a href="#" target="_blank" class="btn-link">View Demo <i class="fas fa-external-link-alt"></i></a>
+                </article>
+            </div>
+        </section>
+
+        <section id="contact" class="page-section">
+            <h2>📧 Get In Touch</h2>
+            <p class="section-subtext">I'm always open to new opportunities and collaborations. Send me a message!</p>
+            <form id="contact-form">
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message:</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Send Message</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>Built with ❤️ by Joahni Michelle Galia | &copy; 2025</p>
+        <div class="social-links">
+            <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="#" target="_blank"><i class="fas fa-envelope"></i></a>
+        </div>
+    </footer>
+
+    <!-- Scroll Controls: small UI for the auto-scroller -->
+    <div id="scroll-controls" class="scroll-controls" aria-hidden="false">
+        <button id="auto-scroll-toggle" class="btn-primary">Start Auto-Scroll</button>
+        <label class="speed-label">Speed: <input id="auto-scroll-speed" type="range" min="20" max="1000" value="120"></label>
+        <button id="scroll-top" class="btn-primary">Top</button>
+        <div id="auto-scroll-status" class="scroll-status">Stopped — 120px/s</div>
+    </div>
+
+    <script src="scripts/scroll.js"></script>
+
+    <script>
+        // --- 1. Smooth Scrolling for Internal Links ---
+        // Iterates over all anchor links starting with '#' (internal links)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                // Scrolls smoothly to the target section
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // --- 2. Sticky Navigation Bar Logic ---
+        window.onscroll = function() { stickyNav() };
+        var nav = document.getElementById("main-nav");
+        // Get the initial offset position of the navbar
+        var sticky = nav.offsetTop;
+        
+        function stickyNav() {
+            // Check if the user has scrolled past the initial position
+            if (window.scrollY > sticky) {
+                nav.classList.add("sticky"); // Apply 'sticky' CSS class
+            } else {
+                nav.classList.remove("sticky"); // Remove 'sticky' class
+            }
+        }
+        
+        // --- 3. Contact Form Submission Handler ---
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            // Note: Preventing default submission is necessary for custom client-side validation/AJAX
+            // Add robust JavaScript form validation here (e.g., email format check, field length check)
+            
+            // Example Placeholder: 
+            // if (validateForm()) { 
+            //     // Send data via Fetch/AJAX
+            // } else {
+            //     e.preventDefault();
+            // }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,433 @@
+:root {
+    --primary-color: #a72f8f; /* Teal - Main Action Color */
+    --secondary-color: #a72f8f; /* Dark Slate Gray - Secondary/Footer Background */
+    --background-color: #ebbddb; /* Very Light Gray - Page Background */
+    --text-color: #2c3e50; /* Very Dark Blue/Gray - Heading/Body Text */
+    --font-stack: 'Segoe UI', Roboto, "Helvetica Neue", Arial, sans-serif; /* Slightly more modern font stack */
+    --header-height: 70px;
+    --shadow-light: rgba(0, 0, 0, 0.08); /* New subtle shadow */
+}
+
+/* Base Styles and Typography */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-stack);
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    padding-top: var(--header-height); 
+    transition: padding-top 0.3s; /* Smooth transition for header stickiness */
+}
+
+/* Reusable Container and Sections */
+.page-section {
+    padding: 80px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 70vh; /* Make sections taller so auto-scroll is visible */
+}
+
+h1 {
+    font-size: 3em;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--primary-color);
+    font-size: 2.2em;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+h2::after { /* Stylish underline effect */
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+}
+
+.section-subtext {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 1.1em;
+    color: var(--secondary-color);
+}
+
+
+/* 5. Navigation & Header */
+header {
+    background: #e2c0d7;
+    color: var(--text-color);
+    padding: 0 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px var(--shadow-light); /* Enhanced shadow */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    height: var(--header-height);
+    transition: background-color 0.3s;
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: 700; /* Bolder logo */
+    color: var(--primary-color);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li a {
+    color: var(--text-color);
+    text-decoration: none;
+    padding: 15px 20px;
+    display: block;
+    transition: color 0.3s;
+    font-weight: 600;
+}
+
+nav ul li a:hover {
+    color: var(--primary-color); /* Highlight text color on hover */
+}
+
+/* 5. Navigation: Sticky effect */
+.sticky {
+    /* Optional: can add a class here if JS handles the stickiness, 
+       but position: fixed already makes it sticky */
+}
+
+
+/* About Me / Hero Section */
+.hero-section {
+    background: #efe0ec; /* White background for the hero for high contrast */
+    padding: 100px 5% 80px;
+    border-bottom: 1px solid #ddd;
+}
+
+.hero-content {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    text-align: left;
+    gap: 60px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.hero-text {
+    flex: 2;
+}
+
+.tagline {
+    font-size: 1.2em;
+    color: var(--secondary-color);
+    margin-bottom: 25px;
+    font-style: italic;
+}
+
+.summary-bio {
+    margin-bottom: 30px;
+}
+
+.profile-image {
+    flex: 1;
+    max-width: 300px;
+    text-align: center;
+}
+
+.profile-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 50%; 
+    border: 8px solid var(--primary-color);
+    box-shadow: 0 0 0 8px var(--primary-color), 0 0 0 10px #ffffff, 0 8px 15px var(--shadow-light); /* Layered border/shadow */
+}
+
+/* Primary Button Style (for Hero) */
+.btn-primary-hero {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color:#efe0ec;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-primary-hero:hover {
+    background-color: #530e53; /* Darker teal on hover */
+    transform: translateY(-2px);
+}
+
+/* Skills Section */
+.skills-section {
+    background-color: var(--background-color);
+}
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.skill-tag {
+    background-color: var(--secondary-color);
+    color: #efe0ec;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 1em;
+    font-weight: 500;
+    transition: background-color 0.3s;
+}
+
+.skill-tag:hover {
+    background-color: #530e53;
+    cursor: default;
+}
+
+/* Projects Section */
+#projects {
+    background-color: #efe0ec;
+}
+
+.project-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px; /* Increased gap */
+}
+
+.project-item {
+    background: var(--background-color); /* Light background for card */
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px var(--shadow-light);
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: left;
+    padding-bottom: 20px;
+}
+
+.project-item:hover {
+    transform: translateY(-8px); /* Deeper lift on hover */
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+}
+
+.project-item img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.project-item h3 {
+    color: var(--text-color);
+    margin: 15px 20px 5px;
+}
+
+.project-item p {
+    padding: 0 20px;
+    margin-bottom: 15px;
+    font-size: 0.95em;
+    color: #555;
+}
+
+.btn-link {
+    display: inline-block;
+    color: var(--primary-color);
+    text-decoration: none;
+    margin-top: 10px;
+    padding: 8px 15px;
+    margin-left: 20px;
+    border: 2px solid var(--primary-color);
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.btn-link:hover {
+    background-color: var(--primary-color);
+    color: #efe0ec;
+}
+
+/* Contact Section */
+#contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #efe0ec;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px var(--shadow-light);
+}
+
+/* Form Styling (Use of var(--primary-color) for focus) */
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1em;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px rgba(0, 163, 136, 0.4);
+    outline: none;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #efe0ec;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.05em;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #530e53;
+}
+
+/* Footer */
+footer {
+    background-color: var(--secondary-color); /* Dark Slate Gray footer */
+    color: #efe0ec;
+    text-align: center;
+    padding: 30px 0;
+}
+
+.social-links a {
+    color: white;
+    font-size: 1.6em;
+    margin: 0 12px;
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: var(--primary-color);
+}
+
+/* 4. Responsive Design: Media Queries */
+@media (max-width: 992px) {
+    h1 {
+        font-size: 2.5em;
+    }
+    h2 {
+        font-size: 1.8em;
+    }
+
+    .hero-content {
+        flex-direction: column; 
+        text-align: center;
+    }
+
+    .hero-text {
+        order: 1; 
+    }
+    
+    .profile-image {
+        order: -1; 
+        margin-bottom: 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column; 
+        height: auto;
+        padding-top: 10px;
+    }
+
+    nav ul {
+        flex-direction: column; 
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    nav ul li a {
+        padding: 10px 0;
+        text-align: center;
+        border-top: 1px solid #eee;
+    }
+    
+    body {
+        padding-top: 150px; /* Adjusted for stacked header */
+    }
+
+    .project-gallery {
+        grid-template-columns: 1fr;
+    }
+    
+    .page-section {
+        padding: 40px 5%;
+    }
+}
+
+/* Scroll Controls (Auto-scrolling UI) */
+.scroll-controls {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    z-index: 1500;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.scroll-controls .btn-primary {
+    padding: 8px 12px;
+    font-size: 0.9em;
+}
+
+.scroll-controls .speed-label {
+    font-size: 0.9em;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.scroll-controls input[type="range"] {
+    width: 140px;
+}
+
+.scroll-status {
+    font-size: 0.85em;
+    color: #666;
+    margin-left: 6px;
+}
+
+@media (max-width: 480px) {
+    .scroll-controls { right: 10px; left: 10px; bottom: 10px; gap: 6px; }
+    .scroll-controls input[type="range"] { width: 100px; }
+}
